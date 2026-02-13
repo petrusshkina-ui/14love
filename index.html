@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моего любимого 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
+            background: #1a0000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            transition: background 0.3s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 240, 240, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(180, 0, 0, 0.3), 0 0 0 2px #cc3333 inset;
+            padding: 2.5rem 3rem;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            margin: 20px;
+            border: 1px solid #ff4d4d;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 20;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #ffcccc;
+            text-shadow: 0 0 10px #ff4d4d, 2px 2px 0 #990000;
+            margin-bottom: 2rem;
+        }
+
+        .question {
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 0 15px #ff1a1a, 3px 3px 0 #660000;
+            margin: 1.5rem 0;
+            line-height: 1.3;
+        }
+
+        .heart-deco {
+            font-size: 2rem;
+            color: #ff6666;
+            margin: 10px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Контейнер для кнопок */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+
+        /* Кнопка ДА */
+        .yes-button {
+            background: #cc0000;
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding: 20px 70px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #660000, 0 0 30px #ff4d4d;
+            transition: 0.1s linear;
+            letter-spacing: 4px;
+            border: 2px solid #ff9999;
+            min-width: 200px;
+            z-index: 30;
+        }
+
+        .yes-button:hover {
+            background: #e50000;
+            transform: translateY(-3px);
+            box-shadow: 0 13px 0 #660000, 0 0 45px #ff6666;
+        }
+
+        .yes-button:active {
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 #660000, 0 0 30px #ff3333;
+        }
+
+        /* Кнопка НЕТ - убегающая */
+        .no-button {
+            background: #4d0000;
+            border: 2px solid #993333;
+            color: #ffb3b3;
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding: 20px 60px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #330000, 0 0 20px #993333;
+            transition: all 0.2s ease;
+            letter-spacing: 4px;
+            min-width: 200px;
+            position: relative;
+            z-index: 30;
+        }
+
+        .no-button:hover {
+            background: #660000;
+            color: #ffe6e6;
+            border-color: #cc6666;
+        }
+
+        /* сообщение после нажатия */
+        .message-hidden {
+            display: none;
+        }
+
+        .message-visible {
+            display: block;
+            font-size: 2.2rem;
+            color: #ffe6e6;
+            background: rgba(150, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            padding: 25px 20px;
+            margin-top: 30px;
+            border: 2px dashed #ff9999;
+            text-shadow: 2px 2px 0 #4d0000;
+            box-shadow: 0 0 40px #ff3333;
+            font-weight: 500;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { border-color: #ff9999; box-shadow: 0 0 20px #ff4d4d; }
+            50% { border-color: #ffcccc; box-shadow: 0 0 45px #ff1a1a; }
+            100% { border-color: #ff9999; box-shadow: 0 0 20px #ff4d4d; }
+        }
+
+        /* контейнер для падающих сердечек */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* стили самих сердечек */
+        .heart {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.8;
+            user-select: none;
+            color: #ff4d4d;
+            animation: fall 4s linear forwards;
+            filter: drop-shadow(0 0 5px #ffb3b3);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20vh) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            color: #b36666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 1.8rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .question {
+                font-size: 2rem;
+            }
+            .yes-button, .no-button {
+                font-size: 2rem;
+                padding: 15px 40px;
+                min-width: 150px;
+            }
+            .buttons-container {
+                gap: 15px;
+            }
+            .message-visible {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <div class="heart-deco">❤️ ❤️ ❤️</div>
+        <h1>💘 С Днём Святого Валентина 💘</h1>
+        
+        <div class="question" id="questionText">
+            Мой хороший, <br> будешь ли ты моим Валентином?
+        </div>
+
+        <!-- Контейнер с двумя кнопками -->
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="yes-button" id="yesBtn">ДА</button>
+            <button class="no-button" id="noBtn">НЕТ</button>
+        </div>
+
+        <!-- Сообщение после нажатия ДА -->
+        <div id="loveMessage" class="message-hidden">
+            ❤️ Я ТЕБЯ ОЧЕНЬ ЛЮБЛЮ! ЦЕЛУЮ ❤️
+        </div>
+
+        <div class="footer-note">твоя девочка ❤️</div>
+    </div>
+
+    <script>
+        (function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const questionEl = document.getElementById('questionText');
+            const loveMessage = document.getElementById('loveMessage');
+            const heartsContainer = document.getElementById('hearts-container');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+
+            // Функция для создания падающих сердечек
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                const heartSymbols = ['❤️', '🧡', '💖', '💗', '💓', '💘', '💝', '♥️'];
+                const randomHeart = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.textContent = randomHeart;
+                
+                const size = Math.random() * 1.8 + 1.2;
+                heart.style.fontSize = size + 'rem';
+                
+                const left = Math.random() * 100;
+                heart.style.left = left + '%';
+                
+                const delay = Math.random() * 3;
+                heart.style.animationDelay = delay + 's';
+                
+                const duration = Math.random() * 3 + 3;
+                heart.style.animationDuration = duration + 's';
+                
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart && heart.parentNode) {
+                        heart.remove();
+                    }
+                }, (duration + delay) * 1000);
+            }
+
+            // Функция для запуска дождя из сердечек
+            function startHeartsRain() {
+                for (let i = 0; i < 40; i++) {
+                    setTimeout(createHeart, i * 70);
+                }
+                window.heartInterval = setInterval(() => {
+                    createHeart();
+                }, 300);
+            }
+
+            // Логика для убегающей кнопки "НЕТ"
+            noBtn.addEventListener('mouseover', function(e) {
+                // Получаем размеры контейнера и кнопки
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Вычисляем доступное пространство для перемещения
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                
+                // Генерируем случайные новые координаты в пределах контейнера
+                let newX = Math.random() * maxX;
+                let newY = Math.random() * maxY;
+                
+                // Применяем новое положение (используем relative позиционирование)
+                noBtn.style.position = 'relative';
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+                
+                // Добавляем небольшой сдвиг при повторном наведении
+                noBtn.style.transition = 'left 0.2s ease, top 0.2s ease';
+            });
+
+            // Чтобы кнопка не сбегала слишком далеко при первом появлении
+            noBtn.addEventListener('click', function(e) {
+                // Если вдруг на нее кликнут (почти невозможно), показываем подсказку
+                alert('Так не честно! Нажимай ДА ❤️');
+                // И снова перемещаем
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                let newX = Math.random() * maxX;
+                let newY = Math.random() * maxY;
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+            });
+
+            // Обработка клика на кнопку ДА
+            yesBtn.addEventListener('click', function() {
+                // Меняем текст вопроса
+                questionEl.style.opacity = '0.6';
+                questionEl.innerHTML = '❤️ Ты сказал «ДА»! ❤️';
+                
+                // Прячем обе кнопки
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // Показываем сообщение о любви
+                loveMessage.classList.remove('message-hidden');
+                loveMessage.classList.add('message-visible');
+                
+                // Запускаем падение сердечек
+                startHeartsRain();
+
+                // Меняем фон
+                document.body.style.background = '#2f0000';
+            });
+
+            // Небольшая хитрость: если мышь появилась над контейнером, а кнопка сбежала
+            // Дополнительно можно перемещать кнопку и при входе мыши в контейнер
+            buttonsContainer.addEventListener('mouseenter', function() {
+                // Но оставим только реакцию на наведение на саму кнопку
+            });
+        })();
+    </script>
+</body>
+</html>
